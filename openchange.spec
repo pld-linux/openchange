@@ -67,8 +67,8 @@ BuildRequires:	subunit-devel
 BuildRequires:	talloc-devel
 BuildRequires:	tdb-devel
 BuildRequires:	zlib-devel
-Requires:	%{name}-libs = %{version}-%{release}
-%{?with_python:Requires:	python-openchange = %{version}-%{release}}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+%{?with_python:Requires:	python-openchange%{?_isa} = %{version}-%{release}}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %define		_noautoreq_perl		utils
@@ -113,12 +113,12 @@ Biblioteki klienckie OpenChange.
 Summary:	Header files for OpenChange libraries
 Summary(pl.UTF-8):	Pliki nagłówkowe bibliotek OpenChange
 Group:		Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	ldb-devel
-Requires:	samba-devel >= 4.2.2
-Requires:	talloc-devel
-Requires:	tevent-devel
-Requires:	zlib-devel
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	ldb-devel%{?_isa}
+Requires:	samba-devel%{?_isa} >= 4.2.2
+Requires:	talloc-devel%{?_isa}
+Requires:	tevent-devel%{?_isa}
+Requires:	zlib-devel%{?_isa}
 
 %description devel
 Header files for OpenChange libraries.
@@ -130,7 +130,7 @@ Pliki nagłówkowe bibliotek OpenChange.
 Summary:	C++ interface to OpenChange MAPI library
 Summary(pl.UTF-8):	Interfejs C++ do biblioteki OpenChange MAPI
 Group:		Libraries
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 
 %description c++
 C++ interface to OpenChange MAPI library.
@@ -142,9 +142,9 @@ Interfejs C++ do biblioteki OpenChange MAPI.
 Summary:	Header files of C++ interface to OpenChange MAPI library
 Summary(pl.UTF-8):	Pliki nagłówkowe interfejsu C++ do biblioteki OpenChange MAPI
 Group:		Development/Libraries
-Requires:	%{name}-c++ = %{version}-%{release}
-Requires:	%{name}-devel = %{version}-%{release}
-Requires:	libstdc++-devel
+Requires:	%{name}-c++%{?_isa} = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
+Requires:	libstdc++-devel%{?_isa}
 
 %description c++-devel
 Header files of C++ interface to OpenChange MAPI library.
@@ -156,9 +156,9 @@ Pliki nagłówkowe interfejsu C++ do biblioteki OpenChange MAPI.
 Summary:	Qt interface to OpenChange MAPI library
 Summary(pl.UTF-8):	Interfejs Qt do biblioteki OpenChange MAPI
 Group:		Libraries
-Requires:	%{name}-c++ = %{version}-%{release}
-Requires:	QtCore >= 4.3.0
-Requires:	QtGui >= 4.3.0
+Requires:	%{name}-c++%{?_isa} = %{version}-%{release}
+Requires:	QtCore%{?_isa} >= 4.3.0
+Requires:	QtGui%{?_isa} >= 4.3.0
 
 %description qt
 Qt interface to OpenChange MAPI library.
@@ -170,8 +170,8 @@ Interfejs Qt do biblioteki OpenChange MAPI.
 Summary:	Header files of Qt interface to OpenChange MAPI library
 Summary(pl.UTF-8):	Pliki nagłówkowe interfejsu Qt do biblioteki OpenChange MAPI
 Group:		Development/Libraries
-Requires:	%{name}-qt = %{version}-%{release}
-Requires:	QtGui-devel >= 4.3.0
+Requires:	%{name}-qt%{?_isa} = %{version}-%{release}
+Requires:	QtGui-devel%{?_isa} >= 4.3.0
 
 %description qt-devel
 Header files of Qt interface to OpenChange MAPI library.
@@ -195,7 +195,7 @@ Dokumentacja API bibliotek OpenChange.
 Summary:	Python interface to OpenChange libraries
 Summary(pl.UTF-8):	Interfejs Pythona do bibliotek OpenChange
 Group:		Libraries/Python
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 
 %description -n python-openchange
 Python interface to OpenChange libraries.
@@ -333,19 +333,19 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{_sbindir}/openchange_provision
 # XXX: dir specified by dcerpc_server.pc file, should belong to samba or samba-libs
 %dir %{_libdir}/samba/dcerpc_server
-%attr(755,root,root) %{_libdir}/samba/dcerpc_server/dcesrv_asyncemsmdb.so
-%attr(755,root,root) %{_libdir}/samba/dcerpc_server/dcesrv_mapiproxy.so
+%{_libdir}/samba/dcerpc_server/dcesrv_asyncemsmdb.so
+%{_libdir}/samba/dcerpc_server/dcesrv_mapiproxy.so
 %dir %{_libdir}/openchange
 %dir %{_libdir}/openchange/modules
 %dir %{_libdir}/openchange/modules/dcerpc_mapiproxy
-%attr(755,root,root) %{_libdir}/openchange/modules/dcerpc_mapiproxy/mpm_cache.so
-%attr(755,root,root) %{_libdir}/openchange/modules/dcerpc_mapiproxy/mpm_downgrade.so
-%attr(755,root,root) %{_libdir}/openchange/modules/dcerpc_mapiproxy/mpm_dummy.so
-%attr(755,root,root) %{_libdir}/openchange/modules/dcerpc_mapiproxy/mpm_pack.so
+%{_libdir}/openchange/modules/dcerpc_mapiproxy/mpm_cache.so
+%{_libdir}/openchange/modules/dcerpc_mapiproxy/mpm_downgrade.so
+%{_libdir}/openchange/modules/dcerpc_mapiproxy/mpm_dummy.so
+%{_libdir}/openchange/modules/dcerpc_mapiproxy/mpm_pack.so
 %dir %{_libdir}/openchange/modules/dcerpc_mapiproxy_server
-%attr(755,root,root) %{_libdir}/openchange/modules/dcerpc_mapiproxy_server/exchange_ds_rfr.so
-%attr(755,root,root) %{_libdir}/openchange/modules/dcerpc_mapiproxy_server/exchange_emsmdb.so
-%attr(755,root,root) %{_libdir}/openchange/modules/dcerpc_mapiproxy_server/exchange_nsp.so
+%{_libdir}/openchange/modules/dcerpc_mapiproxy_server/exchange_ds_rfr.so
+%{_libdir}/openchange/modules/dcerpc_mapiproxy_server/exchange_emsmdb.so
+%{_libdir}/openchange/modules/dcerpc_mapiproxy_server/exchange_nsp.so
 %{_datadir}/openchange/setup/mapistore
 %{_datadir}/openchange/setup/openchangedb
 %dir %{_datadir}/samba/setup/AD
@@ -362,26 +362,26 @@ rm -rf $RPM_BUILD_ROOT
 
 %files libs
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libmapi.so.*.*
-%attr(755,root,root) %ghost %{_libdir}/libmapi.so.0
-%attr(755,root,root) %{_libdir}/libmapiadmin.so.*.*
-%attr(755,root,root) %ghost %{_libdir}/libmapiadmin.so.0
-%attr(755,root,root) %{_libdir}/libocpf.so.*.*
-%attr(755,root,root) %ghost %{_libdir}/libocpf.so.0
+%{_libdir}/libmapi.so.*.*
+%ghost %{_libdir}/libmapi.so.0
+%{_libdir}/libmapiadmin.so.*.*
+%ghost %{_libdir}/libmapiadmin.so.0
+%{_libdir}/libocpf.so.*.*
+%ghost %{_libdir}/libocpf.so.0
 %if %{with mapiproxy}
-%attr(755,root,root) %{_libdir}/libmapiproxy.so.*.*
-%attr(755,root,root) %ghost %{_libdir}/libmapiproxy.so.0
-%attr(755,root,root) %{_libdir}/libmapiserver.so.*.*
-%attr(755,root,root) %ghost %{_libdir}/libmapiserver.so.0
-%attr(755,root,root) %{_libdir}/libmapistore.so.*.*
-%attr(755,root,root) %ghost %{_libdir}/libmapistore.so.0
+%{_libdir}/libmapiproxy.so.*.*
+%ghost %{_libdir}/libmapiproxy.so.0
+%{_libdir}/libmapiserver.so.*.*
+%ghost %{_libdir}/libmapiserver.so.0
+%{_libdir}/libmapistore.so.*.*
+%ghost %{_libdir}/libmapistore.so.0
 %endif
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libmapi.so
-%attr(755,root,root) %{_libdir}/libmapiadmin.so
-%attr(755,root,root) %{_libdir}/libocpf.so
+%{_libdir}/libmapi.so
+%{_libdir}/libmapiadmin.so
+%{_libdir}/libocpf.so
 %{_includedir}/gen_ndr
 %{_includedir}/libmapi
 %{_includedir}/libmapiadmin
@@ -390,9 +390,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/libmapiadmin.pc
 %{_pkgconfigdir}/libocpf.pc
 %if %{with mapiproxy}
-%attr(755,root,root) %{_libdir}/libmapiproxy.so
-%attr(755,root,root) %{_libdir}/libmapiserver.so
-%attr(755,root,root) %{_libdir}/libmapistore.so
+%{_libdir}/libmapiproxy.so
+%{_libdir}/libmapiserver.so
+%{_libdir}/libmapistore.so
 %{_includedir}/mapistore
 %{_includedir}/libmapiproxy.h
 %{_includedir}/libmapiserver.h
@@ -403,23 +403,23 @@ rm -rf $RPM_BUILD_ROOT
 
 %files c++
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libmapipp.so.*.*
-%attr(755,root,root) %ghost %{_libdir}/libmapipp.so.0
+%{_libdir}/libmapipp.so.*.*
+%ghost %{_libdir}/libmapipp.so.0
 
 %files c++-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libmapipp.so
+%{_libdir}/libmapipp.so
 %{_includedir}/libmapi++
 %{_pkgconfigdir}/libmapi++.pc
 
 %files qt
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libqtmapi.so.*.*
-%attr(755,root,root) %ghost %{_libdir}/libqtmapi.so.0
+%{_libdir}/libqtmapi.so.*.*
+%ghost %{_libdir}/libqtmapi.so.0
 
 %files qt-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libqtmapi.so
+%{_libdir}/libqtmapi.so
 %{_includedir}/libqtmapi
 
 %if %{with apidocs}
@@ -432,8 +432,8 @@ rm -rf $RPM_BUILD_ROOT
 %files -n python-openchange
 %defattr(644,root,root,755)
 %dir %{py_sitedir}/openchange
-%attr(755,root,root) %{py_sitedir}/openchange/mapi.so
-%attr(755,root,root) %{py_sitedir}/openchange/mapistore.so
+%{py_sitedir}/openchange/mapi.so
+%{py_sitedir}/openchange/mapistore.so
 %if %{with mapiproxy}
 %{py_sitedir}/openchange/*.py[co]
 %{py_sitedir}/openchange/migration
